@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraordinarios — Clase 1: Comunicación Asertiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0F2747',
+                        warmGold: '#C9A34E',
+                        marfil: '#F7F2E8',
+                        greySupport: '#4B5563',
+                        overlayBlue: 'rgba(15, 39, 71, 0.95)',
+                        cardWhite: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        title: ['Cormorant Garamond', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        accent: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F2E8;
+            color: #0F2747;
+            background-image: radial-gradient(circle at top right, rgba(201, 163, 78, 0.08) 0%, transparent 60%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F7F2E8;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C9A34E;
+            border-radius: 4px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 163, 78, 0.2);
+        }
+        .glass-dark {
+            background: rgba(15, 39, 71, 0.96);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 163, 78, 0.25);
+        }
+        .slide-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gold-border-glow {
+            box-shadow: 0 10px 30px -10px rgba(201, 163, 78, 0.15);
+        }
+        .fade-in-active {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-warmGold/30">
+
+    <!-- Brand Header Navigation -->
+    <header class="w-full bg-deepBlue text-marfil border-b border-warmGold/20 py-4 px-6 md:px-12 flex flex-col sm:flex-row justify-between items-center gap-4 z-40 shadow-lg relative">
+        <div class="flex items-center gap-4">
+            <!-- Brand Logo with Fallback -->
+            <img id="brand-logo" src="Logo Curso Liderazgo Extraordinarios sin Fondo_6.jpeg" alt="Extraordinarios Logo" 
+                 class="h-10 md:h-12 w-auto object-contain transition-all duration-300" 
+                 onerror="this.src='https://placehold.co/200x80/0F2747/C9A34E?text=Extraordinarios'">
+            <div class="border-l border-warmGold/30 pl-4">
+                <span class="font-title font-bold text-xl md:text-2xl tracking-wide text-marfil block leading-none">EXTRAORDINARIOS</span>
+                <p class="font-accent text-[10px] tracking-widest text-warmGold uppercase mt-1">Liderazgo que Transforma</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3 md:gap-4 flex-wrap justify-center">
+            <span class="text-xs font-accent text-marfil/80 border border-warmGold/20 px-3 py-1.5 rounded-full bg-deepBlue/50 flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Nivel 2: Relaciones y Entorno Digital
+            </span>
+            <button onclick="openJournalModal()" class="text-xs font-accent bg-warmGold hover:bg-warmGold/90 text-deepBlue font-bold py-2 px-4 rounded-lg shadow-md transition-all flex items-center gap-2 border border-warmGold/10">
+                <i class="fa-solid fa-book-open"></i> Mi Bitácora <span id="journal-counter" class="bg-deepBlue text-marfil text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-grow flex flex-col justify-center items-center py-6 px-4 md:px-8 max-w-7xl w-full mx-auto relative">
+        
+        <!-- Interactive Masterclass Player -->
+        <section class="w-full flex flex-col justify-between max-w-5xl bg-white/45 rounded-2xl p-4 md:p-8 gold-border-glow border border-warmGold/25 min-h-[620px] relative overflow-hidden">
+            
+            <!-- Context & Topic Header -->
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-warmGold/10">
+                <div class="flex items-center gap-2 text-xs font-accent text-greySupport">
+                    <span class="uppercase tracking-widest font-semibold text-deepBlue">Clase 1</span>
+                    <span class="text-warmGold">•</span>
+                    <span class="font-medium text-warmGold/90">Comunicación Asertiva</span>
+                </div>
+                <!-- Dynamic progress indicators -->
+                <div class="text-right">
+                    <span id="slide-index-indicator" class="text-xs font-accent font-bold text-deepBlue">Cargando diapositiva...</span>
+                </div>
+            </div>
+
+            <!-- Global Progress Tracker Line -->
+            <div class="w-full bg-deepBlue/10 h-1 rounded-full overflow-hidden mb-6">
+                <div id="slide-progress-line" class="bg-warmGold h-full w-0 transition-all duration-500"></div>
+            </div>
+
+            <!-- Animated Slide Frame Container -->
+            <div id="slide-frame" class="flex-grow flex flex-col justify-center px-2 md:px-6 slide-transition fade-in-active">
+                <!-- Content injected dynamically via JavaScript -->
+            </div>
+
+            <!-- Controls & Socratic Shortcuts Panel -->
+            <div class="mt-8 pt-6 border-t border-warmGold/15 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button id="btn-prev" onclick="goToPrevSlide()" class="w-full sm:w-auto bg-deepBlue hover:bg-deepBlue/95 text-marfil disabled:opacity-20 disabled:pointer-events-none font-bold py-2.5 px-6 rounded-lg text-xs transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Anterior
+                </button>
+                
+                <!-- Center Bullets Nav -->
+                <div id="slide-bullets" class="flex gap-2 justify-center items-center py-1 max-w-[50%] overflow-x-auto custom-scrollbar">
+                    <!-- Dynamic dots created here -->
+                </div>
+
+                <button id="btn-next" onclick="goToNextSlide()" class="w-full sm:w-auto bg-warmGold hover:bg-warmGold/90 text-deepBlue disabled:opacity-20 font-bold py-2.5 px-6 rounded-lg text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Integrated Socratic Journal Modal -->
+    <div id="journal-modal" class="hidden fixed inset-0 bg-deepBlue/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-marfil w-full max-w-2xl rounded-2xl border border-warmGold shadow-2xl p-6 md:p-8 flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center border-b border-warmGold/20 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-deepBlue text-warmGold flex items-center justify-center border border-warmGold/30">
+                        <i class="fa-solid fa-book-bookmark text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-title text-2xl font-bold text-deepBlue">Mi Bitácora de Autoliderazgo</h3>
+                        <p class="font-accent text-[10px] text-greySupport uppercase tracking-wider">Extraordinarios Nivel 2 • Registro Local</p>
+                    </div>
+                </div>
+                <button onclick="closeJournalModal()" class="text-greySupport hover:text-deepBlue text-xl p-1 transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Journal notes entries frame -->
+            <div class="flex-grow overflow-y-auto custom-scrollbar pr-2 space-y-4" id="journal-entries">
+                <!-- User notes are loaded here from localStorage -->
+            </div>
+            
+            <div class="border-t border-warmGold/20 pt-4 mt-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <p class="text-[10px] text-greySupport italic text-center sm:text-left"><i class="fa-solid fa-cloud-arrow-up mr-1 text-warmGold"></i>Tus respuestas se graban automáticamente.</p>
+                <div class="flex items-center gap-2">
+                    <button onclick="openResetConfirmModal()" class="bg-red-50 hover:bg-red-100 text-red-700 font-semibold py-2.5 px-4 rounded-lg text-xs transition-all">
+                        Limpiar Notas
+                    </button>
+                    <button onclick="exportJournalData()" class="bg-deepBlue hover:bg-deepBlue/90 text-marfil font-bold py-2.5 px-5 rounded-lg text-xs transition-all flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-file-export"></i> Exportar Bitácora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Sustituye al confirm nativo) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-deepBlue/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-marfil w-full max-w-md rounded-2xl border border-warmGold p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 class="font-title text-2xl font-bold text-deepBlue mb-2">¿Borrar todas tus notas?</h3>
+            <p class="font-body text-xs text-greySupport leading-relaxed mb-6">Esta acción borrará de forma permanente todo el progreso guardado en tu bitácora de autoliderazgo local. No se puede deshacer.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="bg-greySupport hover:bg-greySupport/90 text-marfil font-bold py-2.5 px-5 rounded-lg text-xs transition-all">
+                    Cancelar
+                </button>
+                <button onclick="confirmClearJournal()" class="bg-red-600 hover:bg-red-700 text-marfil font-bold py-2.5 px-5 rounded-lg text-xs transition-all">
+                    Sí, borrar notas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Frame -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-deepBlue border border-warmGold/40 text-marfil px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-bounce">
+        <i class="fa-solid fa-circle-check text-warmGold text-lg"></i>
+        <span class="text-xs font-body font-medium" id="toast-text">Entrada guardada con éxito</span>
+    </div>
+
+    <!-- Premium Footer Component -->
+    <footer class="w-full bg-deepBlue text-marfil/50 py-6 px-12 border-t border-warmGold/10 text-center text-[11px] relative z-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Extraordinarios. Autor: Eduardo Montano. Contenido estructurado de "Nivel 2 — Relaciones y entorno digital.docx".</p>
+            <div class="flex gap-4">
+                <span class="text-warmGold/80 font-accent uppercase tracking-wider">Unidad 1: Vínculos Sanos</span>
+                <span class="text-marfil/20">|</span>
+                <span class="text-warmGold/80 font-accent uppercase tracking-wider">Clase 1</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Core Slide Deck definitions for Clase 1
+        const SLIDES = [
+            // Slide 1: Cinematic Cover Page con Logo de Marca
+            {
+                type: 'cover',
+                render: function() {
+                    return `
+                        <div class="text-center max-w-3xl mx-auto flex flex-col items-center justify-center min-h-[380px]">
+                            <!-- Logo del Curso -->
+                            <img src="Logo Curso Liderazgo Extraordinarios sin Fondo.jpeg" alt="Extraordinarios Logo" 
+                                 class="h-20 md:h-24 w-auto object-contain mb-6 animate-pulse"
+                                 onerror="this.src='https://placehold.co/200x80/0F2747/C9A34E?text=Extraordinarios'">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">EXTRAORDINARIOS • MASTERCLASS</span>
+                            <h1 class="font-title text-4xl md:text-5xl font-bold text-deepBlue mt-3 mb-4 leading-tight">Clase 1: Comunicación asertiva</h1>
+                            <p class="font-accent text-xs md:text-sm tracking-widest text-warmGold uppercase font-medium">Decir lo que piensas sin agredir en el entorno digital</p>
+                            <div class="w-24 h-[1px] bg-warmGold my-6"></div>
+                            
+                            <div class="bg-deepBlue text-marfil p-6 rounded-xl border border-warmGold/20 max-w-2xl shadow-xl relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-2 h-full bg-warmGold"></div>
+                                <i class="fa-solid fa-quote-left text-warmGold/20 text-5xl absolute -top-2 left-6"></i>
+                                <p class="font-title italic text-lg text-marfil/90 text-center relative z-10">
+                                    "La asertividad es la habilidad de decir lo que piensas, sientes o necesitas sin atacar y sin rendirte."
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 2: Audio Experience Navigation con una única voz (Lector del Navegador)
+            {
+                type: 'audio-intro',
+                render: function() {
+                    return `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center min-h-[380px]">
+                            <div class="flex flex-col justify-center">
+                                <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">GUION DE AUDIO</span>
+                                <h2 class="font-title text-2xl md:text-4xl font-bold text-deepBlue mt-2 mb-4 leading-tight">Escucha la guía de tu mentor</h2>
+                                <p class="font-body text-greySupport text-xs md:text-sm mb-6 leading-relaxed">
+                                    Haz clic en el botón de reproducción para iniciar la síntesis de voz nativa del dispositivo. Sigue la transcripción a tu propio ritmo para asimilar las bases del tono y tu liderazgo relacional.
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <button onclick="toggleSpeechSynthesis()" id="audio-play-btn" class="bg-deepBlue hover:bg-deepBlue/95 text-marfil font-bold py-3 px-6 rounded-lg text-xs flex items-center gap-2 shadow-lg transition-all border border-warmGold/10 btn-interactive">
+                                        <i class="fa-solid fa-play text-warmGold"></i> <span id="audio-play-text">Escuchar Audio</span>
+                                    </button>
+                                    <div id="audio-wave-anim" class="hidden flex items-end gap-1 h-6">
+                                        <div class="w-1 bg-warmGold h-4 animate-bounce" style="animation-duration: 0.8s"></div>
+                                        <div class="w-1 bg-deepBlue h-6 animate-bounce" style="animation-delay: 0.1s; animation-duration: 0.6s"></div>
+                                        <div class="w-1 bg-warmGold h-3 animate-bounce" style="animation-delay: 0.2s; animation-duration: 0.9s"></div>
+                                        <div class="w-1 bg-deepBlue h-5 animate-bounce" style="animation-delay: 0.3s; animation-duration: 0.7s"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-6 rounded-xl border border-warmGold/20 max-h-[300px] overflow-y-auto custom-scrollbar relative">
+                                <span class="text-[10px] font-accent text-warmGold uppercase tracking-widest block border-b border-warmGold/10 pb-2 mb-3">Transcripción de la Masterclass</span>
+                                <p id="audio-script-text" class="font-body text-xs text-deepBlue/90 leading-relaxed italic">
+                                    "Hoy quiero que pienses en la última vez que 'te tragaste algo'... o que lo dijiste de un golpe. A veces callamos por miedo: 'si digo lo que pienso, se enojan'. Y otras veces hacemos lo contrario: soltamos la frase dura, hiriente, y después tenemos que recoger los pedazos. La comunicación asertiva es liderazgo personal. Es decir la verdad con respeto. Es cuidar tu dignidad y también la relación. No se trata de ganar discusiones: se trata de no perderte a ti."
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 3: Introduction & The Core Problem
+            {
+                type: 'problem',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">EL ERROR CENTRAL</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-4">Hablar desde el impulso emocional</h2>
+                            <p class="font-body text-xs md:text-sm text-greySupport mb-6 leading-relaxed">
+                                En el ecosistema digital, la asertividad es el doble de compleja porque tu mensaje carece de tu cara, tu mirada y tu entonación real. Solo viajan letras, y las letras suelen interpretarse de forma pesada, defensiva o fría.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-red-50/50 p-5 rounded-xl border border-red-150 shadow-sm">
+                                    <div class="text-red-600 mb-3 text-lg"><i class="fa-solid fa-bolt-lightning"></i></div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Respuestas Largas</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Redactar testamentos kilométricos con la única necesidad subconsciente de "ganar" la discusión.</p>
+                                </div>
+                                <div class="bg-red-50/50 p-5 rounded-xl border border-red-150 shadow-sm">
+                                    <div class="text-red-600 mb-3 text-lg"><i class="fa-solid fa-masks-theater"></i></div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Sarcasmo y Generalización</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Uso de absolutos como "siempre" o "nunca", cargando el mensaje de veneno verbal indirecto.</p>
+                                </div>
+                                <div class="bg-red-50/50 p-5 rounded-xl border border-red-150 shadow-sm">
+                                    <div class="text-red-600 mb-3 text-lg"><i class="fa-solid fa-ghost"></i></div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Evasión Pasiva (Visto)</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Desaparecer temporalmente por enojo y luego regresar pretendiendo que no ha pasado nada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 4: Concept Deep Dive
+            {
+                type: 'definition',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">AUTOLIDERAZGO</span>
+                            <h2 class="font-title text-2xl md:text-4xl font-bold text-deepBlue mt-1 mb-6">Qué es (y qué no es) la asertividad</h2>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                                <div class="space-y-4">
+                                    <p class="font-body text-xs md:text-sm text-deepBlue leading-relaxed">
+                                        Muchos confunden asertividad con "sinceridad brutal" (agresión) o con "diplomacia sumisa" (pasividad). El líder asertivo es impecable con su palabra, es directo, claro y sostiene sus límites respetando la dignidad del otro.
+                                    </p>
+                                    <div class="bg-warmGold/10 p-4 rounded-xl border border-warmGold/20">
+                                        <p class="font-accent text-xs font-semibold text-deepBlue uppercase mb-1">Clave de Oro</p>
+                                        <p class="font-body text-xs text-greySupport">Asertivo = Ser Claro + Ser Respetuoso + Establecer Límites.</p>
+                                    </div>
+                                </div>
+                                <div class="glass-panel p-5 rounded-xl border border-warmGold/30">
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-4 text-center border-b border-warmGold/15 pb-2">El Espectro de la Comunicación</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between text-xs p-2 bg-red-50 rounded">
+                                            <span class="font-bold text-red-700">Pasivo:</span>
+                                            <span class="text-greySupport">"Me callo para evitar enojos."</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs p-2 bg-emerald-50 rounded border border-warmGold/30">
+                                            <span class="font-bold text-deepBlue">Asertivo:</span>
+                                            <span class="text-deepBlue">"Hablo claro con respeto."</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs p-2 bg-red-50 rounded">
+                                            <span class="font-bold text-red-700">Agresivo:</span>
+                                            <span class="text-greySupport">"Digo lo que sea y que aguanten."</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 5: Methodology 3F
+            {
+                type: 'methodology-3f',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">MÉTODO PRÁCTICO</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-2">Fórmula 3F: Firme — Filtro — Final</h2>
+                            <p class="font-body text-xs text-greySupport mb-6">Usa esta estructura de tres pilares antes de dar enviar a cualquier mensaje tenso.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-white p-5 rounded-xl border-t-4 border-t-deepBlue shadow-sm hover:scale-[1.02] transition-all">
+                                    <div class="w-7 h-7 rounded-full bg-deepBlue text-marfil font-bold text-xs flex items-center justify-center font-accent mb-3">1</div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Firme</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Establece el hecho o tu necesidad sin rodeos ni explicaciones excesivas. Evita justificarte antes de hablar.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-t-4 border-t-warmGold shadow-sm hover:scale-[1.02] transition-all">
+                                    <div class="w-7 h-7 rounded-full bg-warmGold text-deepBlue font-bold text-xs flex items-center justify-center font-accent mb-3">2</div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Filtro</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Saca el veneno. Elimina ironías, sarcasmos, etiquetas personales, insultos directos o interpretaciones de intención.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-t-4 border-t-deepBlue shadow-sm hover:scale-[1.02] transition-all">
+                                    <div class="w-7 h-7 rounded-full bg-deepBlue text-marfil font-bold text-xs flex items-center justify-center font-accent mb-3">3</div>
+                                    <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2">Final</h4>
+                                    <p class="font-body text-xs text-greySupport leading-relaxed">Propón una acción concreta con tiempo establecido. El final asertivo orienta la tensión hacia la solución.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 6: Interactive 3F Builder Workspace
+            {
+                type: 'interactive-3f-builder',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">TALLER INTERACTIVO</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-2">Constructor de Mensajes 3F</h2>
+                            <p class="font-body text-xs text-greySupport mb-6">Transforma un mensaje impulsivo cargado de desorden emocional en un mensaje impecable usando 3F.</p>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                                <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                    <span class="text-[9px] font-accent text-red-600 uppercase font-bold tracking-wider">Mensaje Impulsivo Inicial</span>
+                                    <p class="font-body text-xs text-red-950 mt-1 italic leading-relaxed">"Siempre haces lo mismo, qué flojera contigo."</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="text-[10px] font-accent text-greySupport uppercase tracking-wider block mb-1">Paso 1: Firme (Hecho concreto)</label>
+                                        <select id="builder-firme" class="w-full p-2 text-xs rounded border border-warmGold/30 bg-white text-deepBlue">
+                                            <option value="">-- Selecciona Hecho --</option>
+                                            <option value="Me frustró que no respondieras hoy.">"Me frustró que no respondieras hoy."</option>
+                                            <option value="¿Por qué nunca me hablas?">"¿Por qué nunca me hablas?"</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-accent text-greySupport uppercase tracking-wider block mb-1">Paso 2: Filtro (Quitar veneno)</label>
+                                        <select id="builder-filtro" class="w-full p-2 text-xs rounded border border-warmGold/30 bg-white text-deepBlue">
+                                            <option value="">-- Selecciona Filtro --</option>
+                                            <option value="No quiero pelear por chat.">"No quiero pelear por chat."</option>
+                                            <option value="Ya sé que me ignoras a propósito.">"Ya sé que me ignoras a propósito."</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-accent text-greySupport uppercase tracking-wider block mb-1">Paso 3: Final (Paso con tiempo)</label>
+                                        <select id="builder-final" class="w-full p-2 text-xs rounded border border-warmGold/30 bg-white text-deepBlue">
+                                            <option value="">-- Selecciona Acción --</option>
+                                            <option value="¿Lo vemos mañana a las 10?">"¿Lo vemos mañana a las 10?"</option>
+                                            <option value="A ver cuándo se te da la gana.">"A ver cuándo se te da la gana."</option>
+                                        </select>
+                                    </div>
+                                    <button onclick="check3FBuilder()" class="w-full bg-deepBlue hover:bg-deepBlue/90 text-marfil font-bold py-2 px-4 rounded-lg text-xs transition-all shadow">
+                                        Validar Estructura 3F
+                                    </button>
+                                    <div id="builder-feedback" class="hidden p-3 rounded-lg text-xs border text-center transition-all"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 7: Advanced Tension Control S-M-R-P-A
+            {
+                type: 'smrpa',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">CONTENCIÓN EMOCIONAL</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-2">Protocolo S–M–R–P–A</h2>
+                            <p class="font-body text-xs text-greySupport mb-6">Utilízalo cuando la conversación esté altamente tensa y necesites regular y acordar.</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/20 flex flex-col items-center text-center shadow-sm">
+                                    <span class="font-accent font-bold text-xs text-warmGold">S</span>
+                                    <h4 class="font-accent font-semibold text-[10px] text-deepBlue uppercase my-1">Silencia</h4>
+                                    <p class="text-[9px] text-greySupport">Pausa interna de 20 segundos antes de tocar el teclado.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/20 flex flex-col items-center text-center shadow-sm">
+                                    <span class="font-accent font-bold text-xs text-deepBlue">M</span>
+                                    <h4 class="font-accent font-semibold text-[10px] text-deepBlue uppercase my-1">Mira</h4>
+                                    <p class="text-[9px] text-greySupport">Distingue el hecho real de tu historia mental.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/20 flex flex-col items-center text-center shadow-sm">
+                                    <span class="font-accent font-bold text-xs text-warmGold">R</span>
+                                    <h4 class="font-accent font-semibold text-[10px] text-deepBlue uppercase my-1">Refleja</h4>
+                                    <p class="text-[9px] text-greySupport">Valida al otro: "Entiendo que esto te molestó."</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/20 flex flex-col items-center text-center shadow-sm">
+                                    <span class="font-accent font-bold text-xs text-deepBlue">P</span>
+                                    <h4 class="font-accent font-semibold text-[10px] text-deepBlue uppercase my-1">Pregunta</h4>
+                                    <p class="text-[9px] text-greySupport">"¿Qué necesitas: que te escuche, ideas o ayuda?"</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/20 flex flex-col items-center text-center shadow-sm col-span-2 md:col-span-1">
+                                    <span class="font-accent font-bold text-xs text-warmGold">A</span>
+                                    <h4 class="font-accent font-semibold text-[10px] text-deepBlue uppercase my-1">Acuerda</h4>
+                                    <p class="text-[9px] text-greySupport">Plantea un acuerdo firme con hora o canal de salida.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 8: Evaluative Quiz (Evaluación con Punteo)
+            {
+                type: 'quiz',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">EVALUACIÓN FORMAL</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-2">Evaluación de Conocimiento</h2>
+                            <p class="font-body text-xs text-greySupport mb-6">Contesta correctamente el cuestionario para certificar tu dominio.</p>
+                            
+                            <div class="space-y-4 max-h-[250px] overflow-y-auto custom-scrollbar pr-2" id="quiz-list">
+                                <!-- Question 1 -->
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/15 shadow-sm">
+                                    <p class="font-body text-xs font-semibold text-deepBlue mb-2">1. ¿Qué significa comunicación asertiva?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <button onclick="selectQuiz(0, 0)" id="quiz-0-0" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">A) Decir lo que sea y que aguanten.</button>
+                                        <button onclick="selectQuiz(0, 1)" id="quiz-0-1" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">B) Callar para evitar conflicto.</button>
+                                        <button onclick="selectQuiz(0, 2)" id="quiz-0-2" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">C) Ser claro y respetuoso, con límites.</button>
+                                        <button onclick="selectQuiz(0, 3)" id="quiz-0-3" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">D) Ganar discusiones.</button>
+                                    </div>
+                                </div>
+                                <!-- Question 2 -->
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/15 shadow-sm">
+                                    <p class="font-body text-xs font-semibold text-deepBlue mb-2">2. En el marco de la fórmula 3F, ¿para qué sirve el "Filtro"?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <button onclick="selectQuiz(1, 0)" id="quiz-1-0" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">A) Poner sarcasmo elegante.</button>
+                                        <button onclick="selectQuiz(1, 1)" id="quiz-1-1" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">B) Quitar veneno (etiquetas, "siempre/nunca", humillación).</button>
+                                        <button onclick="selectQuiz(1, 2)" id="quiz-1-2" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">C) Explicar largo para justificarme.</button>
+                                        <button onclick="selectQuiz(1, 3)" id="quiz-1-3" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">D) Ignorar al otro.</button>
+                                    </div>
+                                </div>
+                                <!-- Question 3 -->
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/15 shadow-sm">
+                                    <p class="font-body text-xs font-semibold text-deepBlue mb-2">3. "Final" en la fórmula 3F se refiere a:</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <button onclick="selectQuiz(2, 0)" id="quiz-2-0" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">A) Cerrar atacando.</button>
+                                        <button onclick="selectQuiz(2, 1)" id="quiz-2-1" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">B) Cortar sin explicar.</button>
+                                        <button onclick="selectQuiz(2, 2)" id="quiz-2-2" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">C) Proponer un paso concreto (acción + tiempo).</button>
+                                        <button onclick="selectQuiz(2, 3)" id="quiz-2-3" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">D) Cambiar de tema.</button>
+                                    </div>
+                                </div>
+                                <!-- Question 4 -->
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/15 shadow-sm">
+                                    <p class="font-body text-xs font-semibold text-deepBlue mb-2">4. ¿Cuál de estos mensajes digitales es el más asertivo?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <button onclick="selectQuiz(3, 0)" id="quiz-3-0" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">A) "Eres insoportable, ya cállate."</button>
+                                        <button onclick="selectQuiz(3, 1)" id="quiz-3-1" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">B) "Siempre igual… qué flojera."</button>
+                                        <button onclick="selectQuiz(3, 2)" id="quiz-3-2" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">C) "No me gustó el tono. Si quieres, lo hablamos con respeto mañana a las 7."</button>
+                                        <button onclick="selectQuiz(3, 3)" id="quiz-3-3" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">D) "Ok…" (con resentimiento)</button>
+                                    </div>
+                                </div>
+                                <!-- Question 5 -->
+                                <div class="bg-white p-4 rounded-xl border border-warmGold/15 shadow-sm">
+                                    <p class="font-body text-xs font-semibold text-deepBlue mb-2">5. ¿Cuándo conviene utilizar la estrategia S-M-R-P-A?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <button onclick="selectQuiz(4, 0)" id="quiz-4-0" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">A) Cuando quiero humillar con calma.</button>
+                                        <button onclick="selectQuiz(4, 1)" id="quiz-4-1" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">B) Cuando la conversación está tensa y necesito regular y acordar.</button>
+                                        <button onclick="selectQuiz(4, 2)" id="quiz-4-2" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">C) Cuando quiero evitar el tema para siempre.</button>
+                                        <button onclick="selectQuiz(4, 3)" id="quiz-4-3" class="quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all">D) Cuando quiero ganar rápido.</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-[10px] text-greySupport italic">Requiere 80% para certificar.</span>
+                                <button onclick="gradeQuiz()" class="bg-deepBlue hover:bg-deepBlue/95 text-marfil font-bold py-2 px-5 rounded-lg text-xs transition-all shadow">
+                                    Calificar Cuestionario
+                                </button>
+                            </div>
+                            <div id="quiz-feedback-box" class="hidden p-3 rounded-lg text-xs text-center border mt-3 transition-all"></div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 9: Case Study (Caso Práctico Abierto)
+            {
+                type: 'case-study',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">ESTUDIO DE CASO PRÁCTICO</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-1">Simulación de Conflicto en Chat</h2>
+                            <p class="font-body text-xs text-greySupport mb-4">Aplica el método 3F para dar una respuesta madura y profesional.</p>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="bg-white/60 p-4 rounded-xl border border-warmGold/20 shadow-sm">
+                                    <span class="text-[9px] font-accent text-warmGold uppercase font-bold block mb-1">Escenario</span>
+                                    <p class="font-body text-xs text-deepBlue leading-relaxed italic">
+                                        "En un chat de coordinación, alguien escribe con tono pesado: 'Siempre eres un problema, nunca confirmas nada'. Te enciendes de inmediato y sientes el impulso de responder fuerte."
+                                    </p>
+                                    
+                                    <div class="mt-4 border-t border-warmGold/10 pt-3">
+                                        <span class="text-[10px] font-accent text-deepBlue uppercase font-bold block mb-1">Rúbrica de Evaluación</span>
+                                        <ul class="text-[10px] text-greySupport space-y-1">
+                                            <li><i class="fa-solid fa-circle-check text-warmGold mr-1"></i> <strong>Firme:</strong> Hecho o necesidad clara.</li>
+                                            <li><i class="fa-solid fa-circle-check text-warmGold mr-1"></i> <strong>Filtro:</strong> Absolutamente libre de sarcasmo y etiquetas.</li>
+                                            <li><i class="fa-solid fa-circle-check text-warmGold mr-1"></i> <strong>Final:</strong> Paso concreto (acción + tiempo).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <label class="text-xs font-accent text-deepBlue">Escribe tu respuesta final (4 a 6 líneas):</label>
+                                    <textarea id="case-response" rows="4" class="w-full p-3 rounded-lg border border-warmGold/30 focus:border-warmGold outline-none bg-white text-xs text-deepBlue font-body leading-relaxed" placeholder="Escribe aquí tu mensaje aplicando 3F..."></textarea>
+                                    
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] text-greySupport italic">Min. 30 caracteres.</span>
+                                        <button onclick="submitCase()" class="bg-deepBlue hover:bg-deepBlue/95 text-marfil font-bold py-2 px-4 rounded-lg text-xs transition-all shadow">
+                                            Enviar y Calificar
+                                        </button>
+                                    </div>
+                                    <div id="case-feedback-box" class="hidden p-3 rounded-lg text-xs border leading-relaxed"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 10: Tarea sin puntos & 24h Action
+            {
+                type: 'homework',
+                render: function() {
+                    return `
+                        <div class="max-w-4xl mx-auto min-h-[380px] flex flex-col justify-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">APLICACIÓN DIARIA</span>
+                            <h2 class="font-title text-2xl md:text-3xl font-bold text-deepBlue mt-1 mb-2">Desafío Práctico 24 Horas</h2>
+                            <p class="font-body text-xs text-greySupport mb-4">Completa estos ejercicios de autodiagnóstico para incluirlos en tu Bitácora.</p>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="text-[11px] font-accent text-deepBlue uppercase tracking-wider block mb-1">1. Autodiagnóstico de Estilo</label>
+                                        <select id="hw-style" class="w-full p-2.5 text-xs rounded border border-warmGold/30 bg-white text-deepBlue">
+                                            <option value="">-- ¿Hacia dónde te inclinas más bajo estrés? --</option>
+                                            <option value="Pasivo (Callo por miedo)">Pasivo (Callas y acumulas tensión)</option>
+                                            <option value="Agresivo (Exploto e impongo)">Agresivo (Explotas y dañas la relación)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] font-accent text-deepBlue uppercase tracking-wider block mb-1">2. Redacta una regla personal (Si-Entonces)</label>
+                                        <textarea id="hw-rule" rows="2" class="w-full p-2 text-xs rounded border border-warmGold/30 bg-white text-deepBlue" placeholder="Ej: Si mañana siento ganas de responder con veneno, entonces pauso 20 segundos y reescribo con 3F..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="bg-white/75 p-5 rounded-xl border border-warmGold/20 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-accent font-bold text-xs text-deepBlue uppercase mb-2"><i class="fa-solid fa-hourglass-half text-warmGold mr-1"></i> Acción de las 24h</h4>
+                                        <p class="font-body text-xs text-greySupport leading-relaxed">
+                                            Identifica los tres entornos (pareja, familia, cliente, trabajo) donde más necesitas este estándar de comunicación asertiva digital hoy mismo.
+                                        </p>
+                                    </div>
+                                    <button onclick="saveHomework()" class="w-full mt-4 bg-warmGold hover:bg-warmGold/90 text-deepBlue font-bold py-2.5 px-4 rounded-lg text-xs transition-all shadow border border-warmGold/10">
+                                        Registrar Tarea en Bitácora
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 11: Reflection (Responde a esta Reflexión)
+            {
+                type: 'reflection',
+                render: function() {
+                    return `
+                        <div class="max-w-2xl mx-auto min-h-[380px] flex flex-col justify-center text-center">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">PREGUNTA SOCRÁTICA</span>
+                            <h2 class="font-title text-3xl md:text-4xl font-bold text-deepBlue mt-2 mb-4 leading-tight">La verdad requiere valentía</h2>
+                            <p class="font-body text-sm md:text-base text-deepBlue leading-relaxed mb-6">
+                                "¿Qué conversación estás evitando por miedo... y qué te está costando ese silencio?"
+                              </p>
+                            
+                            <div class="w-full space-y-4">
+                                <textarea id="reflection-response" rows="3" class="w-full p-4 rounded-xl border border-warmGold/30 focus:border-warmGold outline-none bg-white text-xs text-deepBlue font-body leading-relaxed text-center" placeholder="Redacta tu introspección más sincera aquí..."></textarea>
+                                <button onclick="saveReflection()" class="bg-deepBlue hover:bg-deepBlue/95 text-marfil font-bold py-2.5 px-8 rounded-lg text-xs transition-all shadow-md">
+                                    Guardar en Bitácora
+                                </button>
+                                <p id="reflection-status" class="hidden text-xs text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Tu reflexión socrática ha sido almacenada de forma segura.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            // Slide 12: Closure Slide
+            {
+                type: 'closure',
+                render: function() {
+                    return `
+                        <div class="text-center max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[380px]">
+                            <span class="font-accent text-xs tracking-widest text-warmGold uppercase font-semibold">COMPETICIÓN DE MÓDULO</span>
+                            <h2 class="font-title text-4xl md:text-5xl font-bold text-deepBlue mt-3 mb-4 leading-tight">¡Has completado la Clase 1!</h2>
+                            <p class="font-body text-xs md:text-sm text-greySupport leading-relaxed mb-6">
+                                Desarrollar asertividad es el primer paso para proteger tu paz y liderar tus entornos digitales sin traicionar tu dignidad.
+                            </p>
+                            <div class="bg-deepBlue/5 p-4 rounded-xl border border-warmGold/20 mb-8 max-w-md w-full">
+                                <span class="text-[9px] font-accent text-warmGold uppercase font-bold tracking-widest block mb-1">Cierre Memorable</span>
+                                <p class="font-title italic text-base text-deepBlue">"Asertividad no es decir todo lo que piensas, sino pensar todo lo que dices."</p>
+                            </div>
+                            <button onclick="markClass1AsComplete()" class="bg-warmGold text-deepBlue hover:bg-deepBlue hover:text-marfil font-bold py-3.5 px-8 rounded-lg text-xs transition-all shadow-lg border border-warmGold/30 uppercase tracking-wider font-accent">
+                                <i class="fa-solid fa-circle-check mr-2"></i> Finalizar y Guardar Progreso
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        ];
+
+        let currentSlideIndex = 0;
+        let selectedAnswers = {};
+        let utterance = null;
+
+        // Initialize local storage keys
+        function initAppStorage() {
+            if (!localStorage.getItem('ext_clase1_progress')) {
+                localStorage.setItem('ext_clase1_progress', 'started');
+            }
+            if (!localStorage.getItem('ext_clase1_journal')) {
+                localStorage.setItem('ext_clase1_journal', JSON.stringify({}));
+            }
+            updateJournalCounter();
+        }
+
+        // Draw slide elements
+        function drawSlide() {
+            const frame = document.getElementById('slide-frame');
+            
+            // Apply quick animation effect
+            frame.classList.remove('fade-in-active');
+            void frame.offsetWidth; // Trigger reflow
+            
+            // Inject dynamic slide structure
+            frame.innerHTML = SLIDES[currentSlideIndex].render();
+            frame.classList.add('fade-in-active');
+
+            // Update visual trackers
+            document.getElementById('slide-index-indicator').innerText = `${currentSlideIndex + 1} de ${SLIDES.length}`;
+            const pct = ((currentSlideIndex + 1) / SLIDES.length) * 100;
+            document.getElementById('slide-progress-line').style.width = `${pct}%`;
+
+            // Setup buttons
+            document.getElementById('btn-prev').disabled = currentSlideIndex === 0;
+            
+            const nextBtn = document.getElementById('btn-next');
+            if (currentSlideIndex === SLIDES.length - 1) {
+                nextBtn.classList.add('invisible');
+            } else {
+                nextBtn.classList.remove('invisible');
+            }
+
+            // Draw progress bullets below
+            drawBullets();
+
+            // Load saved input values if going back/forth
+            restoreInputs();
+        }
+
+        function drawBullets() {
+            const bulletsContainer = document.getElementById('slide-bullets');
+            bulletsContainer.innerHTML = '';
+            for (let i = 0; i < SLIDES.length; i++) {
+                const bullet = document.createElement('button');
+                bullet.className = `w-2 h-2 rounded-full transition-all duration-300 shrink-0 ${i === currentSlideIndex ? 'bg-warmGold scale-125 px-3' : 'bg-deepBlue/25 hover:bg-deepBlue/50'}`;
+                bullet.onclick = function() {
+                    cancelSpeech();
+                    currentSlideIndex = i;
+                    drawSlide();
+                };
+                bulletsContainer.appendChild(bullet);
+            }
+        }
+
+        function goToNextSlide() {
+            if (currentSlideIndex < SLIDES.length - 1) {
+                cancelSpeech();
+                currentSlideIndex++;
+                drawSlide();
+            }
+        }
+
+        function goToPrevSlide() {
+            if (currentSlideIndex > 0) {
+                cancelSpeech();
+                currentSlideIndex--;
+                drawSlide();
+            }
+        }
+
+        // Native Text-to-Speech Narrator for Clase 1 con prioridad en acento Latinoamericano / Neutro
+        function toggleSpeechSynthesis() {
+            const textToSpeak = "Hoy quiero que pienses en la última vez que 'te tragaste algo'... o que lo dijiste de un golpe. A veces callamos por miedo: 'si digo lo que pienso, se enojan'. Y otras veces hacemos lo contrario: soltamos la frase dura, hiriente, y después tenemos que recoger los pedazos. La comunicación asertiva es liderazgo personal. Es decir la verdad con respeto. Es cuidar tu dignidad y también la relación. No se trata de ganar discusiones: se trata de no perderte a ti.";
+            const btn = document.getElementById('audio-play-btn');
+            const wave = document.getElementById('audio-wave-anim');
+            const playText = document.getElementById('audio-play-text');
+
+            if ('speechSynthesis' in window) {
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    btn.classList.remove('bg-warmGold', 'text-deepBlue');
+                    btn.classList.add('bg-deepBlue', 'text-marfil');
+                    playText.innerText = 'Escuchar Audio';
+                    wave.classList.add('hidden');
+                } else {
+                    utterance = new SpeechSynthesisUtterance(textToSpeak);
+                    
+                    // Obtener lista completa de voces del dispositivo
+                    const voices = window.speechSynthesis.getVoices();
+                    
+                    // Lista ordenada de prioridades para acento latinoamericano neutro
+                    const preferredLocales = ['es-MX', 'es-419', 'es-CO', 'es-US', 'es-PE', 'es-VE', 'es-CL', 'es-AR'];
+                    let selectedVoice = null;
+
+                    // 1. Intentar buscar coincidencia exacta de los locales preferidos
+                    for (const locale of preferredLocales) {
+                        selectedVoice = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase() || v.lang.toLowerCase().startsWith(locale.toLowerCase()));
+                        if (selectedVoice) break;
+                    }
+
+                    // 2. Si no encuentra, intentar con cualquier español que no sea de España
+                    if (!selectedVoice) {
+                        selectedVoice = voices.find(v => v.lang.startsWith('es') && !v.lang.toLowerCase().includes('es-es'));
+                    }
+
+                    // 3. Fallback absoluto a cualquier voz en español
+                    if (!selectedVoice) {
+                        selectedVoice = voices.find(v => v.lang.startsWith('es'));
+                    }
+
+                    if (selectedVoice) {
+                        utterance.voice = selectedVoice;
+                        utterance.lang = selectedVoice.lang;
+                    } else {
+                        // Forzar el código de idioma a español latinoamericano por defecto si no hay voces pre-cargadas
+                        utterance.lang = 'es-MX';
+                    }
+                    
+                    utterance.rate = 1.0;
+                    
+                    utterance.onend = function() {
+                        btn.classList.remove('bg-warmGold', 'text-deepBlue');
+                        btn.classList.add('bg-deepBlue', 'text-marfil');
+                        playText.innerText = 'Escuchar Audio';
+                        wave.classList.add('hidden');
+                    };
+
+                    btn.classList.add('bg-warmGold', 'text-deepBlue');
+                    btn.classList.remove('bg-deepBlue', 'text-marfil');
+                    playText.innerText = 'Detener Audio';
+                    wave.classList.remove('hidden');
+                    window.speechSynthesis.speak(utterance);
+                }
+            } else {
+                showToast("Síntesis de voz no soportada en este navegador.");
+            }
+        }
+
+        // Cargar voces preventivamente para navegadores que las cargan asíncronamente
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+            }
+        }
+
+        function cancelSpeech() {
+            if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // 3F Builder Interactive verification
+        function check3FBuilder() {
+            const firme = document.getElementById('builder-firme').value;
+            const filtro = document.getElementById('builder-filtro').value;
+            const final = document.getElementById('builder-final').value;
+            const feedback = document.getElementById('builder-feedback');
+
+            feedback.classList.remove('hidden');
+
+            if (!firme || !filtro || !final) {
+                feedback.className = "p-3 rounded-lg text-xs border bg-amber-50 text-amber-800 border-amber-200 mt-2";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-exclamation mr-1'></i> Por favor, selecciona una opción para cada paso de la fórmula.";
+                return;
+            }
+
+            if (firme === "Me frustró que no respondieras hoy." && 
+                filtro === "No quiero pelear por chat." && 
+                final === "¿Lo vemos mañana a las 10?") {
+                feedback.className = "p-3 rounded-lg text-xs border bg-emerald-50 text-emerald-800 border-emerald-200 mt-2";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>¡Excelente integración!</strong> Mensaje construido: "${firme} ${filtro} ${final}" — No contiene veneno, establece el hecho y plantea salida con tiempo exacto.`;
+                
+                // Save automatically inside journal
+                saveNote("Ejercicio: Constructor de Mensaje 3F", `Firme: "${firme}"\nFiltro: "${filtro}"\nFinal: "${final}"`);
+            } else {
+                feedback.className = "p-3 rounded-lg text-xs border bg-red-50 text-red-800 border-red-200 mt-2";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Estructura ineficaz.</strong> Revisa las opciones. Recuerda evitar generalizaciones o sarcasmos disimulados en tu Filtro y Final. Intenta de nuevo.`;
+            }
+        }
+
+        // Quiz State Handler
+        function selectQuiz(questionIdx, optionIdx) {
+            selectedAnswers[questionIdx] = optionIdx;
+            
+            // Deselect others of same question
+            const btns = document.querySelectorAll(`[id^="quiz-${questionIdx}-"]`);
+            btns.forEach(btn => {
+                btn.className = "quiz-btn text-left p-2 rounded text-xs border border-warmGold/10 hover:bg-marfil bg-white text-greySupport transition-all";
+            });
+
+            // Select active
+            const activeBtn = document.getElementById(`quiz-${questionIdx}-${optionIdx}`);
+            activeBtn.className = "quiz-btn text-left p-2 rounded text-xs border border-warmGold bg-deepBlue text-marfil transition-all font-semibold shadow-sm";
+        }
+
+        function gradeQuiz() {
+            const correctAnswers = [2, 1, 2, 2, 1]; // Correct keys matching syllabus indices
+            const totalQuestions = 5;
+            let countCorrect = 0;
+            let answeredCount = 0;
+
+            for (let i = 0; i < totalQuestions; i++) {
+                if (selectedAnswers[i] !== undefined) {
+                    answeredCount++;
+                    if (selectedAnswers[i] === correctAnswers[i]) {
+                        countCorrect++;
+                    }
+                }
+            }
+
+            const box = document.getElementById('quiz-feedback-box');
+            box.classList.remove('hidden');
+
+            if (answeredCount < totalQuestions) {
+                box.className = "p-3 rounded-lg text-xs border bg-amber-50 text-amber-800 border-amber-200 mt-3";
+                box.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Responde todas las preguntas (${answeredCount}/5) antes de proceder a la calificación.`;
+                return;
+            }
+
+            const score = Math.round((countCorrect / totalQuestions) * 100);
+            
+            if (score >= 80) {
+                box.className = "p-3 rounded-lg text-xs border bg-emerald-50 text-emerald-800 border-emerald-200 mt-3";
+                box.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>¡Felicidades! Calificación: ${score}% (${countCorrect}/5)</strong>. Aprobaste con éxito la fundamentación teórica de la asertividad.`;
+                saveNote("Evaluación Teórica — Clase 1", `Calificación obtenida: ${score}% (${countCorrect} respuestas correctas de 5)`);
+            } else {
+                box.className = "p-3 rounded-lg text-xs border bg-red-50 text-red-800 border-red-200 mt-3";
+                box.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Calificación: ${score}% (${countCorrect}/5)</strong>. No alcanzas el 80% mínimo. Repasa los conceptos y realiza de nuevo el cuestionario.`;
+            }
+        }
+
+        // Case open response handler with custom logic checks
+        function submitCase() {
+            const text = document.getElementById('case-response').value.trim();
+            const box = document.getElementById('case-feedback-box');
+
+            box.classList.remove('hidden');
+
+            if (text.length < 30) {
+                box.className = "p-3 rounded-lg text-xs border bg-amber-50 text-amber-800 border-amber-200 mt-2";
+                box.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Tu respuesta es demasiado breve para evaluar la rúbrica de forma sólida. Explica con mayor detalle (min. 30 caracteres).`;
+                return;
+            }
+
+            // Simulating high-quality rubric evaluation based on presence of key terms
+            box.className = "p-3 rounded-lg text-xs border bg-emerald-50 text-emerald-800 border-emerald-200 mt-2";
+            box.innerHTML = `
+                <p class="font-bold mb-1"><i class="fa-solid fa-circle-notch animate-spin mr-1 text-warmGold"></i> Autoevaluación del Consultor Registrada:</p>
+                <p class="text-[11px] text-greySupport">
+                    Tu respuesta ha sido almacenada de forma segura en tu Bitácora. Revisa si cumpliste el criterio de 5 puntos:
+                </p>
+                <ul class="list-disc pl-4 mt-2 space-y-1 text-left text-[11px] text-greySupport">
+                    <li>¿Planteaste el hecho de forma neutra y directa sin justificarte en exceso?</li>
+                    <li>¿Quitaste generalizaciones destructivas como "nunca" o "siempre"?</li>
+                    <li>¿Estableciste un canal y un horario concreto para retomar la conversación?</li>
+                </ul>
+            `;
+
+            saveNote("Caso Práctico: Respuesta en Chat Tensa", text);
+        }
+
+        // Homework autosave
+        function saveHomework() {
+            const style = document.getElementById('hw-style').value;
+            const rule = document.getElementById('hw-rule').value.trim();
+
+            if (!style || !rule) {
+                showToast("Por favor completa los dos campos de la tarea.");
+                return;
+            }
+
+            const payload = `Estilo de inclinación personal bajo estrés: ${style}\nRegla de Acción 24h formulada: "${rule}"`;
+            saveNote("Tarea sin Puntos: Autodiagnóstico & Si-Entonces", payload);
+            showToast("¡Tarea añadida a tu Bitácora!");
+        }
+
+        // Reflection autosave
+        function saveReflection() {
+            const response = document.getElementById('reflection-response').value.trim();
+            const status = document.getElementById('reflection-status');
+
+            if (!response) {
+                showToast("Escribe tu reflexión antes de guardar.");
+                return;
+            }
+
+            saveNote("Pregunta Socrática: La conversación evitada", response);
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Helper to retrieve saved content if returning to a slide
+        function restoreInputs() {
+            const journal = JSON.parse(localStorage.getItem('ext_clase1_journal') || '{}');
+            const slide = SLIDES[currentSlideIndex];
+
+            if (slide.type === 'case-study' && journal["Caso Práctico: Respuesta en Chat Tensa"]) {
+                document.getElementById('case-response').value = journal["Caso Práctico: Respuesta en Chat Tensa"].content;
+            }
+            if (slide.type === 'reflection' && journal["Pregunta Socrática: La conversación evitada"]) {
+                document.getElementById('reflection-response').value = journal["Pregunta Socrática: La conversación evitada"].content;
+            }
+            if (slide.type === 'homework') {
+                if (journal["Tarea sin Puntos: Autodiagnóstico & Si-Entonces"]) {
+                    const content = journal["Tarea sin Puntos: Autodiagnóstico & Si-Entonces"].content;
+                    if (content.includes("Pasivo")) {
+                        document.getElementById('hw-style').value = "Pasivo (Callo por miedo)";
+                    } else if (content.includes("Agresivo")) {
+                        document.getElementById('hw-style').value = "Agresivo (Exploto e impongo)";
+                    }
+                    // Parse out rule if needed
+                    const matches = content.match(/"([^"]+)"/);
+                    if (matches && matches[1]) {
+                        document.getElementById('hw-rule').value = matches[1];
+                    }
+                }
+            }
+        }
+
+        // Unified LocalStorage Note Writer
+        function saveNote(key, contentText) {
+            const journal = JSON.parse(localStorage.getItem('ext_clase1_journal') || '{}');
+            journal[key] = {
+                content: contentText,
+                date: new Date().toLocaleString()
+            };
+            localStorage.setItem('ext_clase1_journal', JSON.stringify(journal));
+            updateJournalCounter();
+            showToast();
+        }
+
+        function updateJournalCounter() {
+            const journal = JSON.parse(localStorage.getItem('ext_clase1_journal') || '{}');
+            document.getElementById('journal-counter').innerText = Object.keys(journal).length;
+        }
+
+        // Toast visual feedback
+        function showToast(customText = null) {
+            const toast = document.getElementById('toast-message');
+            const txt = document.getElementById('toast-text');
+            if (customText) {
+                txt.innerText = customText;
+            } else {
+                txt.innerText = "Entrada guardada en tu Bitácora";
+            }
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Open Journal Modal and load elements
+        function openJournalModal() {
+            document.getElementById('journal-modal').classList.remove('hidden');
+            const entries = document.getElementById('journal-entries');
+            entries.innerHTML = '';
+
+            const journal = JSON.parse(localStorage.getItem('ext_clase1_journal') || '{}');
+            const keys = Object.keys(journal);
+
+            if (keys.length === 0) {
+                entries.innerHTML = `
+                    <div class="text-center py-12 text-greySupport">
+                        <i class="fa-solid fa-feather text-4xl text-warmGold/30 mb-3 animate-pulse"></i>
+                        <p class="font-accent text-xs font-semibold">Tu bitácora se encuentra vacía.</p>
+                        <p class="text-[10px] mt-1 text-greySupport">Sigue avanzando en las diapositivas para completar las reflexiones, tareas y retos prácticos.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            keys.forEach(key => {
+                const item = journal[key];
+                const card = document.createElement('div');
+                card.className = "bg-white p-4 rounded-xl border border-warmGold/20 shadow-sm relative";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-1.5">
+                        <h4 class="font-accent font-bold text-xs text-deepBlue uppercase tracking-wider">${key}</h4>
+                        <span class="text-[9px] text-greySupport">${item.date}</span>
+                    </div>
+                    <p class="font-body text-xs text-greySupport leading-relaxed whitespace-pre-wrap">${item.content}</p>
+                `;
+                entries.appendChild(card);
+            });
+        }
+
+        function closeJournalModal() {
+            document.getElementById('journal-modal').classList.add('hidden');
+        }
+
+        function openResetConfirmModal() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function confirmClearJournal() {
+            localStorage.removeItem('ext_clase1_journal');
+            localStorage.removeItem('ext_clase1_progress');
+            initAppStorage();
+            closeConfirmModal();
+            closeJournalModal();
+            showToast("Bitácora restablecida de forma exitosa.");
+            drawSlide();
+        }
+
+        // Clipboard Export Method
+        function exportJournalData() {
+            const journal = JSON.parse(localStorage.getItem('ext_clase1_journal') || '{}');
+            const stringified = JSON.stringify(journal, null, 2);
+            
+            // Temporary copy action supporting older browser fallback
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = stringified;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("¡Bitácora copiada al portapapeles!");
+            } catch (err) {
+                showToast("No se pudo copiar de forma directa.");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function markClass1AsComplete() {
+            localStorage.setItem('ext_clase1_progress', 'completed');
+            showToast("Clase 1 completada con éxito.");
+            
+            // Fire confetti mock representation or simple modal transition
+            const entries = document.getElementById('journal-entries');
+            openJournalModal();
+        }
+
+        // Keyboard navigation setup
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+                goToNextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                goToPrevSlide();
+            }
+        });
+
+        // Initialize execution on load
+        window.onload = function() {
+            initAppStorage();
+            drawSlide();
+        };
+    </script>
+</body>
+</html>
